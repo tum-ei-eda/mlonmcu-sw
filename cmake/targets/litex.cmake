@@ -53,7 +53,7 @@ MACRO(COMMON_ADD_EXECUTABLE TARGET_NAME)
         -llitesata
         -lc
         -lgcc
-        -lm
+        # -lm
     )
     add_custom_command(TARGET ${TARGET_NAME} POST_BUILD
         COMMAND ${CMAKE_OBJCOPY} -O binary ${CMAKE_BINARY_DIR}/bin/${TARGET_NAME} ${CMAKE_BINARY_DIR}/bin/${TARGET_NAME}.bin
