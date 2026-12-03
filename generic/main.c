@@ -3,6 +3,7 @@
 #include "exit.h"
 #include "bench.h"
 #include "printing.h"
+#include "riscv_time.h"
 #include <stdio.h>
 
 // void init_target();
