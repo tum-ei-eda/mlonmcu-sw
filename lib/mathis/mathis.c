@@ -1,9 +1,21 @@
 #include <stdint.h>
 #include "test.h"
 
-char array1[SIZE * ELEM_SIZE / 8];
-char array2[SIZE * ELEM_SIZE / 8];
-char array3[SIZE * ELEM_SIZE / 8];
+#if ELEM_SIZE == 8
+#ifdef MATHIS_CHAR_INPUT
+typedef char element_t;
+#else
+typedef int8_t element_t;
+#endif
+#elif ELEM_SIZE == 16
+typedef int16_t element_t;
+#else
+#error "Unsupported Mathis element width"
+#endif
+
+element_t array1[SIZE];
+element_t array2[SIZE];
+element_t array3[SIZE];
 
 int mlonmcu_init() {
     return 0;
